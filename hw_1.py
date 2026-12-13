@@ -22,5 +22,5 @@ def get_days_from_today(date):
 
 # Тестуємо функцію з різними датами
 print(get_days_from_today("2023-10-03"))
-print(get_days_from_today("2025-12-31"))
+print(get_days_from_today("2027-12-31"))
 print(get_days_from_today("2021-10-09"))
