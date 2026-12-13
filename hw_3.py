@@ -1,27 +1,27 @@
 import re
 
 def normalize_phone(phone_number):
-    # Очищаємо номер телефону від усіх небажаних символів, залишаючи лише цифри
-    # Замінюємо всі нецифрові символи на пустий рядок
-    
-    clean_number = re.sub(r'\D', '', phone_number)
+    """
+    Нормалізує номер телефону до стандартного формату '+380XXXXXXXXX',
+    видаляючи всі зайві символи.
+    """
+    cleaned_phone = re.sub(r"\D", "", phone_number)
 
-    # Перевіряємо префікс та додаємо його, якщо потрібно
-    
-    if clean_number.startswith('380'):
-        sanitized = "+" + clean_number
-    elif clean_number.startswith('0'):
-        sanitized = "+38" + clean_number
-    else:        sanitized = "+" + clean_number
+    if cleaned_phone.startswith("380"):
+        sanitized_phone = "+" + cleaned_phone
+    elif cleaned_phone.startswith("0"):
+        sanitized_phone = "+38" + cleaned_phone
+    else:
+        sanitized_phone = "+" + cleaned_phone
 
-    if len(sanitized) != 13 or not sanitized.startswith("+380"):
+    if len(sanitized_phone) != 13 or not sanitized_phone.startswith("+380"):
         return ""
 
-    return sanitized
+    return sanitized_phone
 
-# Тестування функції на різних форматах номерів телефонів
 
-phone_numbers = [
+# Тестування функції normalize_phone:
+raw_numbers = [
     "067\\t123 4567",
     "(095) 234-5678\\n",
     "+380 44 123 4567",
@@ -32,5 +32,6 @@ phone_numbers = [
     "38050-111-22-22",
     "38050 111 22 11   ",
 ]
-normalized_numbers= [normalize_phone(num) for num in phone_numbers]
-print("Нормалізовані номери телефонів для SMS-розсилки:", normalized_numbers)
+
+sanitized_numbers = [normalize_phone(num) for num in raw_numbers]
+print("Нормалізовані номери телефонів для SMS-розсилки:", sanitized_numbers)
