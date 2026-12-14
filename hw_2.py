@@ -8,20 +8,18 @@ def get_numbers_ticket(min, max, quantity):
         quantity (int): Кількість чисел для вибору
     """
 
-    # Валідація даних. 
-    # Повертаємо пустий список, якщо дані некоректні
-    if min < 1 or max > 1000 or min >= max or quantity < 1 or quantity > (max - min + 1):
+    # Валідація даних.
+    # Повертаємо порожній список, якщо дані некоректні
+    if not (1 <= min <= max <= 1000):
+        return []
+    if quantity < 1 or quantity > (max - min + 1):
         return []
 
-    # Створюємо діапазон чисел (наприклад, від 1 до 49)
-    all_numbers = range(min, max + 1)
+    # Генеруємо унікальні числа в заданому діапазоні
+    result = random.sample(range(min, max + 1), quantity)
 
-    # Отримуємо потрібну кількість унікальних чисел
-    result = random.sample(all_numbers, quantity)
-
-    # Сортуємо їх в списку за зростанням і повертаємо
-    return sorted(list(result))
-
+    # Сортуємо числа в списку за зростанням
+    return sorted(result)
 
 # Тестування функції з неправильними даними
 print(get_numbers_ticket(-1, 1200, 10))
